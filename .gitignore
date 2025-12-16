@@ -5,9 +5,6 @@ __pycache__/
 *.so
 .Python
 
-# Fichiers générés
-tree.json
-
 # Environnements virtuels
 venv/
 env/
