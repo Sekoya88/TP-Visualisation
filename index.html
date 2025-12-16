@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Visualisation - Arbre de Répertoire D3.js</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- D3.js v7 -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header>
+            <div class="header-content">
+                <div class="header-main">
+                    <h1>📂 Visualisation d'Arbre de Fichiers</h1>
+                    <p class="header-subtitle">Exploration de la structure hiérarchique avec D3.js</p>
+                </div>
+                <div class="header-credits">
+                    <div class="tp-info">TP Visualisation de Données</div>
+                    <div class="students">
+                        <span class="credit-label">Étudiants:</span>
+                        <span class="credit-names">EDMOND Nicolas • GACHET Lois</span>
+                    </div>
+                    <div class="professor">
+                        <span class="credit-label">Professeur:</span>
+                        <span class="credit-name">Georges-Pierre BONNEAU</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation entre les visualisations -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-view="tree">
+                🌳 Arbre Hiérarchique
+            </button>
+            <button class="tab-btn" data-view="treemap">
+                ☀️ Sunburst (Cercle Radial)
+            </button>
+        </nav>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <div class="instruction-item">
+                <span class="instruction-icon">💡</span>
+                <span><strong>Arbre:</strong> Cliquez sur les nœuds pour déplier/replier les dossiers</span>
+            </div>
+            <div class="instruction-item">
+                <span class="instruction-icon">🔍</span>
+                <span><strong>Sunburst:</strong> Cliquez sur un segment pour zoomer, survolez pour voir les
+                    détails</span>
+            </div>
+            <div class="instruction-item">
+                <span class="instruction-icon">🖱️</span>
+                <span><strong>Navigation:</strong> Utilisez la molette pour zoomer, glissez pour déplacer</span>
+            </div>
+        </div>
+
+        <!-- Conteneur pour la visualisation Tree Layout -->
+        <section id="tree-view" class="viz-section active">
+            <div class="section-header">
+                <h2>🌳 Arbre Hiérarchique</h2>
+                <p class="section-desc">Vue verticale de l'arborescence avec dossiers pliables. Les badges rouges
+                    indiquent le nombre d'enfants.</p>
+            </div>
+            <div id="tree-container"></div>
+            <div class="legend">
+                <div class="legend-title">Légende:</div>
+                <div class="legend-item"><span class="legend-dot" style="background: #60a5fa;"></span> Dossier (déplié)
+                </div>
+                <div class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span> Dossier (replié)
+                </div>
+                <div class="legend-item"><span class="legend-dot" style="background: #22c55e;"></span> Fichier</div>
+            </div>
+        </section>
+
+        <!-- Conteneur pour la visualisation Sunburst -->
+        <section id="treemap-view" class="viz-section">
+            <div class="section-header">
+                <h2>☀️ Sunburst - Diagramme Radial</h2>
+                <p class="section-desc">Vue circulaire avec la racine au centre. La taille des segments est
+                    proportionnelle à la taille des fichiers.</p>
+            </div>
+            <div id="treemap-container"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>📚 TP Visualisation de Données</h3>
+                    <p>Projet réalisé dans le cadre du cours de visualisation</p>
+                </div>
+                <div class="footer-section">
+                    <h3>👥 Étudiants</h3>
+                    <p>EDMOND Nicolas</p>
+                    <p>GACHET Lois</p>
+                </div>
+                <div class="footer-section">
+                    <h3>👨‍🏫 Professeur</h3>
+                    <p>Georges-Pierre BONNEAU</p>
+                </div>
+                <div class="footer-section">
+                    <h3>🛠️ Technologies</h3>
+                    <p>Python 3 • D3.js v7 • HTML5 • CSS3</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 - Visualisation hiérarchique de répertoires</p>
+            </div>
+        </footer>
+
+        <!-- Tooltip -->
+        <div id="tooltip" class="tooltip"></div>
+    </div>
+
+    <!-- Scripts de visualisation -->
+    <script src="tree.js"></script>
+    <script src="treemap.js"></script>
+
+    <!-- Script de navigation -->
+    <script>
+        // Gestion du toggle entre les vues
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const view = btn.dataset.view;
+
+                // Mettre à jour les boutons actifs
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Mettre à jour les sections visibles
+                document.querySelectorAll('.viz-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(`${view}-view`).classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
